@@ -1,6 +1,6 @@
 # Checkpoint conformance fixtures
 
-Each JSON file is a test case for the Kontinuo checkpoint format, version `"1"`. Use the local [Draft 2020-12 checkpoint schema](../../schema/checkpoint.schema.json) to check each file.
+Each JSON file is a test case for the Kontinuo checkpoint format, version `"1"`. Use the local [Draft 2020-12 checkpoint schema](https://kontinuo.dev/schema/checkpoint.schema.json) to check each file.
 
 Copy the schema into the fixtures directory. Run this command from that directory.
 
