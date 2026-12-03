@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "parent_status": "none",
+  "capture_mode": "agent_write",
+  "provenance": {
+    "source_agent": "codex",
+    "timestamp": "2026-06-03T10:00:00Z",
+    "git_root": "/tmp/repo",
+    "git_common_dir": "/tmp/repo/.git",
+    "worktree": "/tmp/repo",
+    "branch": "main",
+    "git_head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "dirty": false,
+    "workspace_fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "fingerprint_complete": true
+  },
+  "goal": "   ",
+  "completed": [
+    { "text": "done", "evidence": "test" }
+  ],
+  "verification": [
+    { "text": "verified", "evidence": "test" }
+  ],
+  "exact_stopping_point": "stop",
+  "next_action": "next"
+}

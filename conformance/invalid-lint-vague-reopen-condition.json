@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "parent_status": "none",
+  "capture_mode": "agent_write",
+  "provenance": {
+    "source_agent": "codex",
+    "source_session": "codex/lint-reopen",
+    "timestamp": "2026-06-03T10:00:00Z",
+    "git_root": "/tmp/repo",
+    "git_common_dir": "/tmp/repo/.git",
+    "worktree": "/tmp/repo",
+    "remote": "github.com/example/app",
+    "branch": "main",
+    "git_head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "dirty": false,
+    "workspace_fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "fingerprint_complete": true
+  },
+  "goal": "Build deferred lint fixtures",
+  "deferred": [
+    { "text": "Watcher loop remains parked", "evidence": "docs/spec.md", "reopen_condition": "later" }
+  ],
+  "commands_run": ["go test ./internal/checkpoint"],
+  "verification": [
+    { "text": "Checkpoint tests passed", "evidence": "go test ./internal/checkpoint" }
+  ],
+  "exact_stopping_point": "deferred lint fixture is ready for validation",
+  "next_action": "run the lint conformance test"
+}

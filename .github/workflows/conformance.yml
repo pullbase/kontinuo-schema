@@ -1,0 +1,33 @@
+name: Checkpoint conformance
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install check-jsonschema==0.40.0
+      - name: Accept valid fixtures
+        run: check-jsonschema --schemafile checkpoint.schema.json conformance/valid-*.json
+      - name: Reject fixtures that violate the schema
+        shell: bash
+        run: |
+          shopt -s extglob
+          # The invalid-lint-* fixtures pass the schema and fail Kontinuo lint.
+          for fixture in conformance/invalid-!(lint-*).json; do
+            status=0
+            result=$(check-jsonschema --output-format JSON --schemafile checkpoint.schema.json "$fixture") || status=$?
+            if [[ "$status" -ne 1 ]] || ! jq -e '.status == "fail" and (.errors | length > 0) and (.parse_errors | length == 0)' <<< "$result" > /dev/null; then
+              echo "Expected a schema validation error for $fixture" >&2
+              echo "$result" >&2
+              exit 1
+            fi
+            echo "Rejected $fixture"
+          done

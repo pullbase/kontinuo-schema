@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "parent_status": "none",
+  "capture_mode": "agent_write",
+  "provenance": {
+    "source_agent": "codex",
+    "source_session": "codex/test",
+    "timestamp": "2026-06-03T10:00:00Z",
+    "git_root": "/tmp/repo",
+    "git_common_dir": "/tmp/repo/.git",
+    "worktree": "/tmp/repo",
+    "branch": "main",
+    "git_head": "dddddddddddddddddddddddddddddddddddddddd",
+    "dirty": false,
+    "workspace_fingerprint": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "fingerprint_complete": true
+  },
+  "goal": "Build phase one",
+  "deferred": [
+    { "text": "ACP proxy", "evidence": "docs/spec.md", "reopen_condition": "" }
+  ],
+  "exact_stopping_point": "checkpoint model is done",
+  "next_action": "wire the service"
+}

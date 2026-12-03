@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kontinuo.dev/schema/checkpoint.schema.json",
+  "title": "Kontinuo Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "parent_status", "capture_mode", "provenance"],
+  "properties": {
+    "version": { "const": "1" },
+    "id": { "type": "string", "pattern": "^sha256:jcs:[0-9a-f]{64}$" },
+    "parent": { "type": "string", "pattern": "^sha256:jcs:[0-9a-f]{64}$" },
+    "parent_status": { "enum": ["explicit", "none", "unknown"] },
+    "capture_mode": { "enum": ["agent_write", "acp_observed", "transcript_derived", "workspace_only"] },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_agent", "timestamp", "git_root", "git_common_dir", "worktree", "branch", "git_head", "dirty", "workspace_fingerprint", "fingerprint_complete"],
+      "properties": {
+        "source_agent": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "source_session": { "type": "string" },
+        "agent_model": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "agent_version": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "task_type": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "timestamp": { "type": "string", "format": "date-time", "minLength": 1, "pattern": "\\S" },
+        "git_root": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "git_common_dir": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "worktree": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "remote": { "type": "string" },
+        "branch": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "git_head": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "dirty": { "type": "boolean" },
+        "workspace_fingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "fingerprint_complete": { "type": "boolean" }
+      }
+    },
+    "resume_policy": {
+      "type": "object",
+      "description": "Optional provenance for the instruction set, skill, prompt, or workflow that taught the agent how to resume or write checkpoints.",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "source_version": { "type": "string" }
+      }
+    },
+    "goal": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "completed": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "partially_done": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "deferred": { "type": "array", "items": { "$ref": "#/$defs/deferred_entry" } },
+    "not_done": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "files_changed": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "\\S" } },
+    "commands_run": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "\\S" } },
+    "verification": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "exact_stopping_point": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "next_action": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "capture_mode": { "const": "agent_write" } }, "required": ["capture_mode"] },
+      "then": { "required": ["goal", "exact_stopping_point", "next_action"] }
+    },
+    {
+      "if": { "properties": { "parent_status": { "const": "explicit" } }, "required": ["parent_status"] },
+      "then": { "required": ["parent"] }
+    },
+    {
+      "if": { "properties": { "parent_status": { "enum": ["none", "unknown"] } }, "required": ["parent_status"] },
+      "then": { "not": { "required": ["parent"] } }
+    }
+  ],
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "evidence"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "evidence": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    },
+    "deferred_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "evidence", "reopen_condition"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "evidence": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "reopen_condition": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    }
+  }
+}
